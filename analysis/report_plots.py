@@ -262,12 +262,28 @@ def main() -> int:
     ax.legend(frameon=True, framealpha=0.92, loc="upper right")
     save_both(fig, args.out_dir, "fig3_confronto_ideale_3piani")
 
+    # -------------------------------------------------------------------------
+    # Figura 4: Confronto diretto solo Piano 1 (2 piani) vs Ideale (3 piani)
+    # -------------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(8.2, 4.9), constrained_layout=True)
+    plot_curve_with_fit(ax, v_ideal, bins_200, popt_id, bw_id, mpv_id, "#2ca02c", "Ideale 3 piani: misura Piano 2 (trigger P1 & P3)", (20.0, 220.0))
+    plot_curve_with_fit(ax, v_p1, bins_200, popt_p1, bw_p1, mpv_p1, "#1f77b4", "2 piani: misura Piano 1 (trigger P1 & P2)", (20.0, 220.0))
+
+    ax.set_xlabel("Energia depositata nel piano di misura [keV]")
+    ax.set_ylabel("Densità di probabilità [1/keV]")
+    ax.set_title("Confronto configurazione a 2 piani (Piano 1) vs ideale a 3 piani ($^{90}$Sr/$^{90}$Y)")
+    ax.set_xlim(0, 220)
+    ax.set_ylim(bottom=0)
+    ax.grid(True, alpha=0.25)
+    ax.legend(frameon=True, framealpha=0.92, loc="upper right")
+    save_both(fig, args.out_dir, "fig4_confronto_p1_vs_ideale")
+
     d_p1 = 100.0 * (mpv_p1 - mpv_id) / mpv_id
     d_p2 = 100.0 * (mpv_p2 - mpv_id) / mpv_id
     summary_lines += [
-        f"Fig. 2/3 — 2 piani, misura Piano 1 (P1&P2):   N = {len(v_p1):6d} | MPV = {mpv_p1:.1f} keV ({d_p1:+.1f}% vs ideale)",
-        f"Fig. 2/3 — 2 piani, misura Piano 2 (P1&P2):   N = {len(v_p2):6d} | MPV = {mpv_p2:.1f} keV ({d_p2:+.1f}% vs ideale)",
-        f"Fig. 3   — Ideale 3 piani, misura P2 (P1&P3): N = {len(v_ideal):6d} | MPV = {mpv_id:.1f} keV (riferimento)",
+        f"Fig. 2/3/4 — 2 piani, misura Piano 1 (P1&P2): N = {len(v_p1):6d} | MPV = {mpv_p1:.1f} keV ({d_p1:+.1f}% vs ideale)",
+        f"Fig. 2/3   — 2 piani, misura Piano 2 (P1&P2): N = {len(v_p2):6d} | MPV = {mpv_p2:.1f} keV ({d_p2:+.1f}% vs ideale)",
+        f"Fig. 3/4   — Ideale 3 piani, misura P2:       N = {len(v_ideal):6d} | MPV = {mpv_id:.1f} keV (riferimento)",
     ]
 
     summary_path = os.path.join(args.out_dir, "numeri_chiave.txt")
