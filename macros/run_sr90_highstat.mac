@@ -1,0 +1,42 @@
+# High-statistics 90Sr/90Y secular-equilibrium source (5,000,000 isotropic decays)
+/run/numberOfThreads 4
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/run/initialize
+
+# Prevent same-event pileup between 90Sr (T1/2=28.8 y) and daughter 90Y (T1/2=64 h)
+/sim/killDaughterY90 true
+
+# Unbiased acceptance cone around +z (10x10 mm2 corner at 20 mm is ~19.5 deg)
+/sim/setDecayConeAngle 25 deg
+
+# GPS Source 1 (50%): 90Sr at rest (Q = 546 keV), 2 mm diameter disk at z = -20 mm
+/gps/source/intensity 0.5
+/gps/particle ion
+/gps/ion 38 90 0 0
+/gps/ene/type Mono
+/gps/ene/mono 0. eV
+/gps/pos/type Plane
+/gps/pos/shape Circle
+/gps/pos/radius 1. mm
+/gps/pos/centre 0. 0. -20. mm
+
+# GPS Source 2 (50%): 90Y at rest (Q = 2.28 MeV), same geometry (secular equilibrium)
+/gps/source/add 0.5
+/gps/particle ion
+/gps/ion 39 90 0 0
+/gps/ene/type Mono
+/gps/ene/mono 0. eV
+/gps/pos/type Plane
+/gps/pos/shape Circle
+/gps/pos/radius 1. mm
+/gps/pos/centre 0. 0. -20. mm
+
+/analysis/setFileName output/sr90_highstat.csv
+
+# 5,000,000 isotropic decays (~234,000 in 25 deg cone -> ~15k double coinc, ~4k triple coinc)
+/run/printProgress 500000
+/run/beamOn 5000000

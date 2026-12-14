@@ -1,0 +1,20 @@
+# High-statistics MIP reference: 50,000 monoenergetic 2.28 MeV electrons on 3x200 um Si
+/run/numberOfThreads 4
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/run/initialize
+
+/gps/particle e-
+/gps/ene/type Mono
+/gps/ene/mono 2.28 MeV
+/gps/pos/type Point
+/gps/pos/centre 0. 0. -20. mm
+/gps/direction 0. 0. 1.
+
+/analysis/setFileName output/mip_highstat.csv
+
+/run/printProgress 10000
+/run/beamOn 50000
