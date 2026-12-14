@@ -1,0 +1,49 @@
+# Realistic 90Sr/90Y secular-equilibrium beta source on 3x200 um Si telescope
+/run/numberOfThreads 4
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Geometry defaults (modifiable before /run/initialize if needed):
+# /det/setThickness 200 um
+# /det/setSizeXY 10 mm
+# /det/setSpacing 10 mm
+
+/run/initialize
+
+# Prevent same-event pileup between 90Sr (T1/2=28.8 y) and daughter 90Y (T1/2=64 h)
+/sim/killDaughterY90 true
+
+# Unbiased acceptance cone around +z (corner of 10x10 mm2 at 20 mm is ~19.5 deg)
+# Set to 180 deg for full 4pi tracking without early cone pruning
+/sim/setDecayConeAngle 25 deg
+
+# GPS Source 1 (50%): 90Sr at rest (Q = 546 keV), 2 mm diameter disk at z = -20 mm
+/gps/source/intensity 0.5
+/gps/particle ion
+/gps/ion 38 90 0 0
+/gps/ene/type Mono
+/gps/ene/mono 0. eV
+/gps/pos/type Plane
+/gps/pos/shape Circle
+/gps/pos/radius 1. mm
+/gps/pos/centre 0. 0. -20. mm
+
+# GPS Source 2 (50%): 90Y at rest (Q = 2.28 MeV), same geometry (secular equilibrium)
+/gps/source/add 0.5
+/gps/particle ion
+/gps/ion 39 90 0 0
+/gps/ene/type Mono
+/gps/ene/mono 0. eV
+/gps/pos/type Plane
+/gps/pos/shape Circle
+/gps/pos/radius 1. mm
+/gps/pos/centre 0. 0. -20. mm
+
+# Output ntuple (CSV by default; switch to .root by changing extension)
+/analysis/setFileName output/sr90.csv
+
+# Run 300,000 isotropic decays (~14,000 emitted into the 25 deg cone)
+/run/printProgress 50000
+/run/beamOn 300000

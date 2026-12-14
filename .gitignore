@@ -1,0 +1,22 @@
+# Out-of-source CMake/Ninja build
+sim/build/
+
+# Simulation outputs (keep directory tracked via .gitkeep)
+output/*
+!output/.gitkeep
+
+# Python caches (no project venvs should be created here)
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Editor / OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+.vscode/
+.idea/

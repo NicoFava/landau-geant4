@@ -1,0 +1,10 @@
+services:
+  geant4:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: landau-geant4:latest
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ..:/workspace
+    working_dir: /workspace
