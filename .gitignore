@@ -1,22 +1,60 @@
-# Out-of-source CMake/Ninja build
-sim/build/
+# === Local agent / AI tool files ===
+AGENTS.md
+.gemini/
+.claude/
+.cursor/
 
-# Simulation outputs (keep directory tracked via .gitkeep)
+# === Out-of-source CMake / Ninja / C++ build artifacts ===
+sim/build/
+build/
+CMakeCache.txt
+CMakeFiles/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# === Simulation outputs & large data files ===
 output/*
 !output/.gitkeep
+*.csv
+*.root
+*.h5
+*.hdf5
+*.log
 
-# Python caches (no project venvs should be created here)
+# === Python caches & virtual environments ===
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 .venv/
 venv/
+env/
+.conda/
+*.egg-info/
 
-# Editor / OS temporary files
+# === Secrets, credentials & environment files ===
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+*secret*
+*credentials*
+
+# === Editors & OS temporary files ===
 *.swp
 *.swo
 *~
+*.bak
 .DS_Store
+Thumbs.db
 .vscode/
 .idea/
