@@ -1,0 +1,9 @@
+Numeri chiave per la relazione (simulazione Geant4, sorgente 90Sr/90Y, Si 200 um/piano)
+Soglia di coincidenza offline: 10 keV
+------------------------------------------------------------------------------
+Fig. 1 — 1 piano (200 um, tripla coinc.):     N =  41226 | MPV = 59.1 keV
+Fig. 1 — 2 piani (400 um, tripla coinc.):     N =  41226 | MPV = 128.3 keV
+Fig. 1 — 3 piani (600 um, tripla coinc.):     N =  41226 | MPV = 205.2 keV
+Fig. 2/3/4 — 2 piani, misura Piano 1 (P1&P2): N =  60128 | MPV = 62.1 keV (-0.7% vs ideale)
+Fig. 2/3   — 2 piani, misura Piano 2 (P1&P2): N =  60128 | MPV = 65.2 keV (+4.1% vs ideale)
+Fig. 3/4   — Ideale 3 piani, misura P2:       N =  41227 | MPV = 62.6 keV (riferimento)

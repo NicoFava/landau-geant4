@@ -17,7 +17,6 @@ CMakeFiles/
 *.exe
 
 # === Simulation outputs & large data files ===
-output/*
 !output/.gitkeep
 *.csv
 *.root
