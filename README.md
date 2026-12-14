@@ -13,6 +13,7 @@ landau-geant4/
 ├── sim/                     # Progetto C++ Geant4 (CMakeLists.txt, include/, src/)
 ├── macros/                  # Macro Geant4 per MIP (2.28 MeV) e sorgente 90Sr/90Y
 ├── analysis/                # Script Python di sanity-check, fit Langaus e grafici
+├── docs/figures/            # Grafici finali incorporati nel README
 ├── docker/                  # Dockerfile e docker-compose.yml (Micromamba + Geant4)
 ├── output/                  # Cartella di output per ntuple .csv/.root e grafici (gitignored)
 └── GUIDA_SIMULAZIONE.md     # Documentazione dettagliata su fisica, geometria e codice
@@ -34,6 +35,25 @@ landau-geant4/
   - Soppressione dello ione figlio `90Y` (`/sim/killDaughterY90 true`) per evitare pileup artificiale nello stesso evento e filtro conico non polarizzato (`/sim/setDecayConeAngle 25 deg`).
 - **Output evento-per-evento**:
   - Ntupla `.csv` (o `.root` cambiando estensione) con colonne `event_id, edep_p1_keV, edep_p2_keV, edep_p3_keV` (salvati solo eventi con `edep > 0` su almeno un piano). Coincidenze, soglie e rumore elettronico vengono applicati interamente offline in Python.
+
+---
+
+## Risultati Principali ($^{90}\text{Sr}/^{90}\text{Y}$, $5 \times 10^6$ decadimenti)
+
+### 1. Andamento con lo spessore: 1, 2 e 3 piani di Silicio (`200 / 400 / 600 µm`)
+All'aumentare dello spessore attraversato dagli elettroni in tripla coincidenza, il picco **MPV** scala in modo coerente con la teoria di Landau-Vavilov (`54.6 → 114.1 → 179.8 keV`) e la distribuzione si allarga tendendo progressivamente verso una forma più simmetrica:
+
+![Distribuzione di energia per 1, 2 e 3 piani di Silicio](docs/figures/fig1_spessori_1_2_3_piani.png)
+
+### 2. Setup di laboratorio a 2 piani: misura sul Piano 1 vs misura sul Piano 2 (`trigger P1 & P2`)
+Quando funzionano solo 2 piani in coincidenza, misurare su **`P1`** (usando `P2` come trigger a valle) seleziona elettroni passanti e puliti (`MPV = 55.8 keV`). Misurare invece su **`P2`** senza un piano di uscita include elettroni che si arrestano dentro `P2` e risente dello scattering multiplo e del rallentamento in `P1`, spostando il picco a destra (`MPV = 58.4 keV`) e gonfiando la coda:
+
+![Confronto setup a 2 piani: Piano 1 vs Piano 2](docs/figures/fig2_confronto_p1_vs_p2.png)
+
+### 3. Confronto con la configurazione ideale a 3 piani (`trigger P1 & P3 → misura P2`)
+Il confronto diretto con il riferimento ideale a 3 piani (`MPV = 54.9 keV`) conferma che la configurazione a 2 piani con **misura sul Piano 1** approssima fedelmente il caso ideale (`+1.6%` sull'MPV), mentre la misura sul Piano 2 se ne discosta sensibilmente (`+6.3%`):
+
+![Confronto 2 piani rispetto al riferimento ideale a 3 piani](docs/figures/fig3_confronto_ideale_3piani.png)
 
 ---
 
