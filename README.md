@@ -25,33 +25,33 @@ landau-geant4/
 
 - **Geometria parametrizzata** (`sim/include/DetectorConfig.hh` e `DetectorMessenger`):
   - World in aria (`G4_AIR`, `20 × 20 × 30 cm³`).
-  - 3 piani paralleli di Silicio (`G4_Si`), spessore `200 µm`, area attiva `10 × 10 mm²`, pitch `10 mm` lungo $+z$ (`P1` a `z = 0 mm`, `P2` a `z = 10 mm`, `P3` a `z = 20 mm`).
+  - 3 piani paralleli di Silicio (`G4_Si`), spessore `200 µm`, area attiva `20 × 20 mm²` (`2 × 2 cm²`), gap d'aria `0.4 mm` tra le facce (pitch centro-centro `0.6 mm` lungo $+z$: `P1` a `z = 0 mm`, `P2` a `z = 0.6 mm`, `P3` a `z = 1.2 mm`).
   - Sorgente a `z = -20 mm` (`2 cm` a monte di `P1`).
 - **Physics List**:
   - `G4EmStandardPhysics_option4` + `G4DecayPhysics` + `G4RadioactiveDecayPhysics`.
   - `G4Region` dedicata (`SiPlanesRegion`) con production cut a `10 µm` (soglia minima `250 eV`) per modellare accuratamente raggi delta e coda di Landau-Vavilov.
 - **Sorgente $^{90}\text{Sr}/^{90}\text{Y}$**:
   - Equilibrio secolare (`50% 90Sr + 50% 90Y` a riposo) via `G4GeneralParticleSource`.
-  - Soppressione dello ione figlio `90Y` (`/sim/killDaughterY90 true`) per evitare pileup artificiale nello stesso evento e filtro conico non polarizzato (`/sim/setDecayConeAngle 25 deg`).
+  - Soppressione dello ione figlio `90Y` (`/sim/killDaughterY90 true`) per evitare pileup artificiale nello stesso evento e filtro conico non polarizzato (`/sim/setDecayConeAngle 45 deg`, copre interamente gli spigoli a `~37.1°`).
 - **Output evento-per-evento**:
   - Ntupla `.csv` (o `.root` cambiando estensione) con colonne `event_id, edep_p1_keV, edep_p2_keV, edep_p3_keV` (salvati solo eventi con `edep > 0` su almeno un piano). Coincidenze, soglie e rumore elettronico vengono applicati interamente offline in Python.
 
 ---
 
-## Risultati Principali ($^{90}\text{Sr}/^{90}\text{Y}$, $5 \times 10^6$ decadimenti)
+## Risultati Principali ($^{90}\text{Sr}/^{90}\text{Y}$, $2 \times 10^6$ decadimenti)
 
 ### 1. Andamento con lo spessore: 1, 2 e 3 piani di Silicio (`200 / 400 / 600 µm`)
-All'aumentare dello spessore attraversato dagli elettroni in tripla coincidenza, il picco **MPV** scala in modo coerente con la teoria di Landau-Vavilov (`54.6 → 114.1 → 179.8 keV`) e la distribuzione si allarga tendendo progressivamente verso una forma più simmetrica:
+All'aumentare dello spessore attraversato dagli elettroni in tripla coincidenza (`41.226` eventi), il picco **MPV** scala in modo coerente con la teoria di Landau-Vavilov (`59.1 → 128.3 → 205.2 keV`) e la distribuzione si allarga tendendo progressivamente verso una forma più simmetrica:
 
 ![Distribuzione di energia per 1, 2 e 3 piani di Silicio](docs/figures/fig1_spessori_1_2_3_piani.png)
 
 ### 2. Setup di laboratorio a 2 piani: misura sul Piano 1 vs misura sul Piano 2 (`trigger P1 & P2`)
-Quando funzionano solo 2 piani in coincidenza, misurare su **`P1`** (usando `P2` come trigger a valle) seleziona elettroni passanti e puliti (`MPV = 55.8 keV`). Misurare invece su **`P2`** senza un piano di uscita include elettroni che si arrestano dentro `P2` e risente dello scattering multiplo e del rallentamento in `P1`, spostando il picco a destra (`MPV = 58.4 keV`) e gonfiando la coda:
+Quando funzionano solo 2 piani in coincidenza (`60.128` eventi), misurare su **`P1`** (usando `P2` come trigger a valle) seleziona elettroni passanti e puliti (`MPV = 62.1 keV`). Misurare invece su **`P2`** senza un piano di uscita include elettroni che si arrestano dentro `P2` e risente dello scattering multiplo e del rallentamento in `P1`, spostando il picco a destra (`MPV = 65.2 keV`) e gonfiando la coda:
 
 ![Confronto setup a 2 piani: Piano 1 vs Piano 2](docs/figures/fig2_confronto_p1_vs_p2.png)
 
 ### 3. Confronto con la configurazione ideale a 3 piani (`trigger P1 & P3 → misura P2`)
-Il confronto diretto con il riferimento ideale a 3 piani (`MPV = 54.9 keV`) conferma che la configurazione a 2 piani con **misura sul Piano 1** approssima fedelmente il caso ideale (`+1.6%` sull'MPV), mentre la misura sul Piano 2 se ne discosta sensibilmente (`+6.3%`):
+Il confronto diretto con il riferimento ideale a 3 piani (`MPV = 62.6 keV`) conferma che, con la geometria ravvicinata reale (`2 × 2 cm²`, gap `0.4 mm`), la configurazione a 2 piani con **misura sul Piano 1** si sovrappone quasi perfettamente al caso ideale (`-0.7%` sull'MPV), mentre la misura sul Piano 2 se ne discosta sensibilmente (`+4.1%` sull'MPV e coda notevolmente più alta):
 
 ![Confronto 2 piani rispetto al riferimento ideale a 3 piani](docs/figures/fig3_confronto_ideale_3piani.png)
 

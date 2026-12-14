@@ -7,8 +7,8 @@
 
 # Geometry defaults (modifiable before /run/initialize if needed):
 # /det/setThickness 200 um
-# /det/setSizeXY 10 mm
-# /det/setSpacing 10 mm
+# /det/setSizeXY 20 mm
+# /det/setSpacing 0.6 mm
 
 /run/initialize
 
